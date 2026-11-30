@@ -296,7 +296,7 @@ LSH 5회 평균과 표준편차는 `final_table.csv`에 따로 기록되어 있�
 | LSH, 최소 집합 크기 1과 (32, 4), seed 42 | 0.113362 |
 | 단순 순위 평균 결합, 추가 분석 | 0.159424 |
 
-TrustRank와 PPR의 차이 구간은 0을 포함합니다. LSH는 TrustRank보다 높고, 신뢰 도메인 seed TrustRank는 SET1 seed보다 높았습니다.
+TrustRank와 PPR의 차이 구간은 0을 포함합니다. LSH는 사전에 고정한 SET1 seed TrustRank보다 높았지만, 사후 비교에서 신뢰 도메인 seed TrustRank(Spam Mass 0.088, 신뢰 0.085)와의 차이는 0을 포함했습니다(`final_comparisons.csv`의 "사후" 2줄). 신뢰 도메인 seed TrustRank는 SET1 seed보다 높았습니다.
 초기 가설과 반대되는 결과도 그대로 보고하며, seed 수가 많아지면 항상 개선된다고 해석하지 않습니다.
 
 결합과 TrustRank, PPR, LSH의 SET2 PR-AUC 차이 95% 구간은 각각 [0.037560, 0.153180], [0.022632, 0.139795], [0.013961, 0.087027]입니다.
