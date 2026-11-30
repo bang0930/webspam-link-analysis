@@ -105,7 +105,7 @@ def test_run_main_pipeline(tmp_path, monkeypatch):
     assert len(table) == len(ms) and table["pr_auc"].notna().all()
     assert {"pr_auc_mean5", "pr_auc_std5"} <= set(table.columns)
     comp = rm.comparisons(ctx, scores, boot)
-    assert list(comp["hypothesis"]) == ["H2", "H3", "H6", "H5", "참고", "사후", "사후"]
+    assert list(comp["hypothesis"]) == ["H2", "H3", "H6", "H5", "참고", "사후", "사후", "사후"]
     rank = rm.ranking(ctx, scores, boot)
     assert set(rank["ranking"]) == {"pagerank", "trustrank_set1"} and len(rank) == 20
     cau = rm.caught(ctx, scores)

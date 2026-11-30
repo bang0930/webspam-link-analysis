@@ -18,7 +18,7 @@
 
 만드는 표 (확정안 6절)
     *_table.csv        최종 비교표 (방법별 PR-AUC·ROC-AUC·P@50·P@100, 95% 신뢰구간, 5회 반복 표준편차)
-    *_comparisons.csv  핵심 비교 4개 + 참고 1개 + 사후 2개 (같은 bootstrap 표본으로 PR-AUC 차이의 95% 구간)
+    *_comparisons.csv  핵심 비교 4개 + 참고 1개 + 사후 3개 (같은 bootstrap 표본으로 PR-AUC 차이의 95% 구간)
     *_ranking.csv      PageRank vs TrustRank 순위 구간 10개별 스팸 비율 (Q1)
     *_caught.csv       상위 100개로 "잡은" 스팸: 방법별 수, 그 방법만 잡은 수, 두 방법이 같이 잡은 수 (H3)
     *_subsets.csv      하위 집합 채점: dangling / 비dangling / LSH 커버 (사이트 수·스팸 수·신뢰구간)
@@ -252,7 +252,7 @@ def score_table(ctx, ms, scores, boot) -> pd.DataFrame:
 def comparisons(ctx, scores, boot) -> pd.DataFrame:
     """핵심 비교 4개 (확정안 6절). TrustRank는 ① 부호 반전 · SET1 seed로 고정.
 
-    사후: H3를 사전 고정 TrustRank가 아니라 신뢰 도메인 TrustRank 2줄과도 비교 (보고서 리뷰 반영).
+    사후: H3를 신뢰 도메인 TrustRank 2줄과도, H2를 가장 좋은 TrustRank(신뢰 도메인 Spam Mass)와도 비교 (보고서 리뷰 반영).
     """
     one_hop = "one_hop_in" if FINAL["ppr_direction"] == "forward" else "one_hop_out"
     pairs = [
@@ -263,6 +263,7 @@ def comparisons(ctx, scores, boot) -> pd.DataFrame:
         ("참고", "pagerank", "in_degree"),
         ("사후", "tr_domain_mass", "lsh"),
         ("사후", "tr_domain_trust", "lsh"),
+        ("사후", "tr_domain_mass", "ppr"),
     ]
     rows = []
     for hyp, a, b in pairs:
